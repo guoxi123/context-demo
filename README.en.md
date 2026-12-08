@@ -58,3 +58,5 @@ In Add Source, select Code Repository / GitHub and use `https://github.com/guoxi
 `main` is the runnable baseline. Three `codex/` branches and draft PRs demonstrate an optional field, a required-field rename, and a requirements-only change. They provide real GitHub events and diffs; actual gate outcomes depend on the implemented platform capabilities.
 
 References: [Next.js](https://nextjs.org/docs/app/getting-started/installation), [FastAPI](https://fastapi.tiangolo.com/tutorial/).
+
+This branch is the compatible API example: transcripts add optional `confidence` (0–1 or null). The deterministic provider supplies no score and returns null. Existing required fields and original-context promises remain. GraphContext should inspect the diff and execute applicable checks.

@@ -104,6 +104,14 @@ class TranscriptTests(unittest.TestCase):
         self.assertEqual(second.status_code, 200)
         self.assertEqual(second.json(), first)
 
+    def test_optional_confidence_does_not_require_a_score(self):
+        response = self.regenerate()
+        self.assertEqual(response.status_code, 201)
+        self.assertIsNone(response.json()["confidence"])
+        schema = self.client.get("/openapi.json").json()["components"]["schemas"]["TranscriptRead"]
+        self.assertIn("confidence", schema["properties"])
+        self.assertNotIn("confidence", schema["required"])
+
     def test_openapi_preserves_required_contract(self):
         schema = self.client.get("/openapi.json").json()["components"]["schemas"]["TranscriptRead"]
         self.assertIn("language", schema["required"])
