@@ -1,0 +1,10 @@
+node_modules
+.next
+.venv
+.data
+.mypy_cache
+.ruff_cache
+uv.lock
+pnpm-lock.yaml
+*.tsbuildinfo
+.uv-cache

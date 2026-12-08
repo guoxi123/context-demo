@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "incident_id": "INC-DEMO-001",
+  "service": "context-demo-api",
+  "environment": "synthetic-lab",
+  "window_start": "2026-12-01T01:00:00Z",
+  "window_end": "2026-12-01T01:01:00Z",
+  "trace_ids": ["trace-demo-001", "trace-demo-002"],
+  "recording_id": "rec-demo-zh",
+  "request_key": "incident-demo-key",
+  "distinct_result_count": 2
+}

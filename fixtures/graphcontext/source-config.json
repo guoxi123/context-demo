@@ -1,0 +1,63 @@
+{
+  "purpose": "Manual source setup reference; not an auto-discovery manifest or extracted result.",
+  "normalized_config": {
+    "target": "https://github.com/guoxi123/context-demo",
+    "branch": "main",
+    "content_scope": "mixed",
+    "code_paths": [
+      "apps/api/src/**",
+      "apps/web/src/**",
+      "packages/contracts/**"
+    ],
+    "document_paths": [
+      "docs/requirements/**",
+      "docs/adr/**",
+      "docs/incidents/**",
+      "docs/validation/**"
+    ],
+    "exclude_paths": [
+      "**/node_modules/**",
+      "**/.next/**",
+      "**/.venv/**",
+      "**/__pycache__/**",
+      "**/.git/**",
+      ".data/**"
+    ],
+    "connection_ref": null
+  },
+  "profile_hints": [
+    {
+      "path": "docs/requirements/**",
+      "file_kind": "document",
+      "profile": "product_document"
+    },
+    {
+      "path": "docs/adr/**",
+      "file_kind": "document",
+      "profile": "decision_thread"
+    },
+    {
+      "path": "docs/incidents/**",
+      "file_kind": "document",
+      "profile": "incident_evidence"
+    },
+    {
+      "path": "docs/validation/**",
+      "file_kind": "document",
+      "profile": "product_document"
+    },
+    {
+      "path": "fixtures/observability/**",
+      "file_kind": "evidence",
+      "profile": "incident_evidence",
+      "synthetic": true,
+      "requires_format_support": true
+    },
+    {
+      "path": "fixtures/graphcontext/**",
+      "file_kind": "reference",
+      "profile": null
+    }
+  ],
+  "note": "Profile hints require classification review. Observability fixtures are opt-in evidence outside the default document paths."
+}

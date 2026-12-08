@@ -1,0 +1,27 @@
+{
+  "name": "context-demo",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.5.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @context-demo/web dev",
+    "dev:api": "uv run --project apps/api --frozen uvicorn context_demo_api.main:app --host 127.0.0.1 --port 8012",
+    "build": "pnpm --filter @context-demo/web build",
+    "typecheck": "pnpm --filter @context-demo/web typecheck && uv run --project apps/api --frozen mypy apps/api/src",
+    "lint": "pnpm --filter @context-demo/web lint && uv run --project apps/api --frozen ruff check apps/api/src apps/api/tests scripts",
+    "format": "prettier --write . && uv run --project apps/api --frozen ruff format apps/api/src apps/api/tests scripts",
+    "format:check": "prettier --check . && uv run --project apps/api --frozen ruff format --check apps/api/src apps/api/tests scripts",
+    "test": "pnpm --filter @context-demo/web test && uv run --project apps/api --frozen python -m unittest discover -s apps/api/tests -v && pnpm contracts:check && pnpm fixtures:check",
+    "contracts:export": "uv run --project apps/api --frozen python scripts/export_openapi.py",
+    "contracts:check": "uv run --project apps/api --frozen python scripts/export_openapi.py --check",
+    "fixtures:check": "uv run --project apps/api --frozen python scripts/check_fixtures.py",
+    "prepare": "node scripts/install-hooks.mjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.8.0"
+  },
+  "type": "module"
+}
