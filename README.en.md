@@ -58,3 +58,5 @@ In Add Source, select Code Repository / GitHub and use `https://github.com/guoxi
 `main` is the runnable baseline. Three `codex/` branches and draft PRs demonstrate an optional field, a required-field rename, and a requirements-only change. They provide real GitHub events and diffs; actual gate outcomes depend on the implemented platform capabilities.
 
 References: [Next.js](https://nextjs.org/docs/app/getting-started/installation), [FastAPI](https://fastapi.tiangolo.com/tutorial/).
+
+This branch adds a [transcript export proposal](docs/requirements/export-proposal.md) for incremental document extraction and candidate review. The proposed capability has no implementation or executable validation; baseline published-capability expectations remain unchanged.

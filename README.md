@@ -58,3 +58,5 @@ pnpm build
 `main` 是可运行基线，三个 `codex/` 测试分支分别演示可选字段新增、必需字段改名和仅需求变化，并配有草稿 PR。草稿 PR 用于触发真实 GitHub 事件及差异读取，具体门禁结果仍由系统当前已实现的能力决定。
 
 技术参考：[Next.js](https://nextjs.org/docs/app/getting-started/installation)、[FastAPI](https://fastapi.tiangolo.com/tutorial/)。
+
+本分支新增[转写导出需求提案](docs/requirements/export-proposal.md)，用于验证仓库内需求文档的增量提取与候选审核。提案尚无代码与验证实现，主分支正式验收能力统计保持不变。
