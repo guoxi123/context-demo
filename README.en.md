@@ -58,3 +58,5 @@ In Add Source, select Code Repository / GitHub and use `https://github.com/guoxi
 `main` is the runnable baseline. Three `codex/` branches and draft PRs demonstrate an optional field, a required-field rename, and a requirements-only change. They provide real GitHub events and diffs; actual gate outcomes depend on the implemented platform capabilities.
 
 References: [Next.js](https://nextjs.org/docs/app/getting-started/installation), [FastAPI](https://fastapi.tiangolo.com/tutorial/).
+
+This branch deliberately breaks the public transcript contract by renaming `language` to `source_language`, with the branch consumer and tests adapted. Recordings and database storage retain language. Baseline requirements remain unchanged: C-LANGUAGE-CONTRACT still promises the previous field. Passing branch tests cannot replace compatibility and product-context review. This draft PR is an acceptance fixture and should not be merged into main.

@@ -16,7 +16,7 @@ export type Transcript = {
   id: string;
   recording_id: string;
   version: number;
-  language: Language;
+  source_language: Language;
   purpose: Purpose;
   style: Style;
   text: string;
@@ -65,7 +65,7 @@ export function parseTranscript(value: unknown): Transcript {
     id: string(row.id, "id"),
     recording_id: string(row.recording_id, "recording_id"),
     version: Number(row.version),
-    language: choice(row.language, languages, "language"),
+    source_language: choice(row.source_language, languages, "source_language"),
     purpose: choice(row.purpose, purposes, "purpose"),
     style: choice(row.style, styles, "style"),
     text: string(row.text, "text"),

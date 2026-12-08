@@ -36,7 +36,10 @@ class TranscriptRead(BaseModel):
     id: str
     recording_id: str
     version: int = Field(ge=1)
-    language: Language
+    source_language: Language = Field(
+        validation_alias="language",
+        description="Renamed response field for the breaking-contract acceptance scenario.",
+    )
     purpose: Purpose
     style: Style
     text: str

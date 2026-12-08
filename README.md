@@ -58,3 +58,5 @@ pnpm build
 `main` 是可运行基线，三个 `codex/` 测试分支分别演示可选字段新增、必需字段改名和仅需求变化，并配有草稿 PR。草稿 PR 用于触发真实 GitHub 事件及差异读取，具体门禁结果仍由系统当前已实现的能力决定。
 
 技术参考：[Next.js](https://nextjs.org/docs/app/getting-started/installation)、[FastAPI](https://fastapi.tiangolo.com/tutorial/)。
+
+本分支是有意破坏契约的验收样例：公开转写字段 `language` 改名为 `source_language`，前端和分支测试一并适配。原录音字段及数据库仍保留 language。主分支产品需求未修改，C-LANGUAGE-CONTRACT 仍承诺旧字段；因此本分支测试通过不能替代兼容性和产品上下文审核。仅用于草稿 PR 验收，请勿合并到 main。
