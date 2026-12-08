@@ -140,6 +140,20 @@
       },
       "TranscriptRead": {
         "properties": {
+          "confidence": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional provider confidence; null when unavailable.",
+            "title": "Confidence"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",

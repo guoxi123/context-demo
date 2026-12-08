@@ -33,6 +33,9 @@ class RegenerateRequest(BaseModel):
 
 
 class TranscriptRead(BaseModel):
+    confidence: float | None = Field(
+        default=None, ge=0, le=1, description="Optional provider confidence; null when unavailable."
+    )
     id: str
     recording_id: str
     version: int = Field(ge=1)
