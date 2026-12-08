@@ -149,11 +149,6 @@
             "title": "Id",
             "type": "string"
           },
-          "language": {
-            "enum": ["zh-CN", "en-US"],
-            "title": "Language",
-            "type": "string"
-          },
           "purpose": {
             "enum": ["meeting", "interview"],
             "title": "Purpose",
@@ -161,6 +156,12 @@
           },
           "recording_id": {
             "title": "Recording Id",
+            "type": "string"
+          },
+          "source_language": {
+            "description": "Renamed response field for the breaking-contract acceptance scenario.",
+            "enum": ["zh-CN", "en-US"],
+            "title": "Source Language",
             "type": "string"
           },
           "style": {
@@ -182,7 +183,7 @@
           "id",
           "recording_id",
           "version",
-          "language",
+          "source_language",
           "purpose",
           "style",
           "text",

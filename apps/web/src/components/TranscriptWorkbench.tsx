@@ -297,7 +297,7 @@ export default function TranscriptWorkbench() {
               </article>
               {current && (
                 <p className="result-meta">
-                  结果语言 {languageLabel(current.language)} ·{" "}
+                  结果语言 {languageLabel(current.source_language)} ·{" "}
                   {purposeLabel(current.purpose)} · {current.id}
                 </p>
               )}
@@ -309,7 +309,7 @@ export default function TranscriptWorkbench() {
                       <li key={item.id}>
                         <strong>v{item.version}</strong>
                         <span>
-                          {languageLabel(item.language)} ·{" "}
+                          {languageLabel(item.source_language)} ·{" "}
                           {purposeLabel(item.purpose)}
                         </span>
                         <time dateTime={item.created_at}>

@@ -6,7 +6,7 @@ const transcript = {
   id: "tr-1",
   recording_id: "rec-demo-zh",
   version: 1,
-  language: "zh-CN",
+  source_language: "zh-CN",
   purpose: "meeting",
   style: "verbatim",
   text: "示例原文",
@@ -16,7 +16,7 @@ const transcript = {
 test("公开转写响应保留原语言、用途与版本", () => {
   assert.deepEqual(parseTranscript(transcript), transcript);
   assert.throws(
-    () => parseTranscript({ ...transcript, language: undefined }),
+    () => parseTranscript({ ...transcript, source_language: undefined }),
     /language/,
   );
   assert.throws(

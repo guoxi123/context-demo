@@ -36,7 +36,7 @@ class TranscriptTests(unittest.TestCase):
                 with self.subTest(recording_id=recording_id, style=style):
                     result = self.regenerate(recording_id, key="lang-" + style, style=style)
                     self.assertEqual(result.status_code, 201)
-                    self.assertEqual(result.json()["language"], language)
+                    self.assertEqual(result.json()["source_language"], language)
                     self.assertEqual(result.json()["purpose"], purpose)
 
     def test_same_request_replays_identical_result(self):
@@ -106,7 +106,8 @@ class TranscriptTests(unittest.TestCase):
 
     def test_openapi_preserves_required_contract(self):
         schema = self.client.get("/openapi.json").json()["components"]["schemas"]["TranscriptRead"]
-        self.assertIn("language", schema["required"])
+        self.assertIn("source_language", schema["required"])
+        self.assertNotIn("language", schema["properties"])
         self.assertIn("purpose", schema["required"])
         self.assertIn("recording_id", schema["required"])
         self.assertIn("version", schema["required"])
